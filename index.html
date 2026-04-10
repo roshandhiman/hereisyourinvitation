@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anniversary</title>
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="outer-bg">
+
+  <div class="card">
+
+    <!-- TOP -->
+    <h3>Celebrating</h3>
+    <h1>25 Years of Love</h1>
+    <div class="circle-img"></div>
+    <div class="heart-container">
+  <img src="heart.gif" class="heart h1">
+  <img src="heart.gif" class="heart h2">
+  <img src="heart.gif" class="heart h3">
+</div>
+
+    <p class="invite">
+      With hearts full of joy,<br>
+      <b>Anurag Talwar & Ishita Talwar</b><br>
+      warmly invite you to celebrate<br><br>
+
+      the 25th Wedding Anniversary of<br>
+      their beloved parents
+    </p>
+
+    <h2>Jyoti & Sunil</h2>
+
+    <!-- TIMER -->
+    <div id="timer">Loading...</div>
+
+    <!-- DATE -->
+    <h3>July 7, 2026</h3>
+    <p>Starting at 7:00 PM onwards</p>
+
+    <!-- LOCATION -->
+    <div class="location-section">
+
+  <div class="location-title">
+    <span class="pin">📍</span> LOCATION
+  </div>
+
+  <h2 class="venue">THE EMPIRE INN</h2>
+
+  <p class="address">
+    Mandi Gobindgarh, Punjab
+  </p>
+
+  <a href="https://maps.app.goo.gl/sCGks8cQ6s8oHXx49" target="_blank" class="btn map-btn">
+  VIEW ON THE MAP
+</a>
+<!-- BUTTERFLIES -->
+<!-- BUTTERFLIES -->
+<div class="butterfly-container">
+  <img src="b.gif" class="butterfly">
+  <img src="b2.gif" class="butterfly">
+  <img src="b.gif" class="butterfly">
+  <img src="b2.gif" class="butterfly">
+  <img src="b.gif" class="butterfly">
+  <img src="b2.gif" class="butterfly">
+</div>
+<!-- HEARTS -->
+
+
+</div>
+
+    <!-- RSVP -->
+    <form class="rsvp" id="rsvpForm">
+  <h3>RSVP</h3>
+
+  <label>Your Name</label>
+  <input type="text" id="name" placeholder="Enter your name" required />
+
+  <label>Will you be joining us?</label>
+  <div class="rsvp-options">
+    <label class="option">
+      <input type="radio" name="attend" value="Yes" required />
+      <span>Yes</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="attend" value="No" />
+      <span>No</span>
+    </label>
+  </div>
+
+  <label>Number of guests</label>
+  <input type="number" id="guests" placeholder="Enter number" min="0" />
+
+  <button type="submit" class="btn">RSVP now</button>
+</form>
+    <p class="footer">
+      With love, we can't wait to celebrate together
+    </p>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
