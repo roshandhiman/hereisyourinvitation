@@ -368,4 +368,39 @@ h3 {
   padding: 6px 0;
   font-size: 16px;
 }
+.date-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-top: 30px;
+  flex-direction: row; /* 🔥 force horizontal */
+}
+
+/* LEFT SIDE */
+.date-bottom .left,
+.date-bottom .right {
+  text-align: center;
+}
+
+/* TEXT STYLE */
+.date-bottom p {
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #777;
+  margin: 0;
+}
+
+.date-bottom h3 {
+  font-size: 28px;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* GOLD DIVIDER */
+.divider-vertical {
+  width: 2px;
+  height: 70px;
+  background: #d4af37;
+}
 /* ================= END ================= */
