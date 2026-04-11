@@ -241,3 +241,145 @@ h3 { font-weight: normal; }
 @keyframes flyB {50%{transform:translate(-120px,60px);}100%{transform:translate(-250px,-20px);}}
 @keyframes flyC {50%{transform:translate(100px,60px);}100%{transform:translate(200px,-40px);}}
 @keyframes flyD {50%{transform:translate(-150px,-50px);}100%{transform:translate(-250px,20px);}}
+
+/* =========================
+   🔥 MASTER ALIGNMENT FIX
+========================= */
+
+/* CENTER EVERYTHING PROPERLY */
+.card {
+  text-align: center;
+}
+
+/* FIX RANDOM SHIFTING TEXT */
+h1, h2, h3, p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* COUPLE NAMES PERFECT CENTER */
+.couple-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =========================
+   📅 DATE SECTION FIX
+========================= */
+
+.date-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.date-bottom .left,
+.date-bottom .right {
+  width: 120px; /* 🔥 equal width = perfect alignment */
+  text-align: center;
+}
+
+/* =========================
+   📍 LOCATION FIX
+========================= */
+
+.location-section {
+  text-align: center;
+}
+
+.location-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* ICON PROPER LEFT + NOT DISTURBING TEXT */
+.location-icon {
+  position: absolute;
+  left: 10%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-10deg);
+  width: 40px;
+  opacity: 0.8;
+}
+
+/* =========================
+   🌸 FLORAL FIX (MOST IMPORTANT)
+========================= */
+
+/* REMOVE HARD EDGES */
+.floral-top,
+.floral-bottom {
+  pointer-events: none;
+}
+
+/* TOP CLEAN */
+.floral-top {
+  height: 150px;
+  opacity: 0.9;
+}
+
+/* BOTTOM CLEAN (LESS HEAVY) */
+.floral-bottom {
+  height: 110px;
+  opacity: 0.45; /* 🔥 softer */
+}
+
+/* =========================
+   🦋 BUTTERFLY FIX
+========================= */
+
+/* STOP THEM CLUSTERING AT BOTTOM */
+.butterfly:nth-child(3){top:40% !important;}
+.butterfly:nth-child(4){top:50% !important;}
+.butterfly:nth-child(5){top:20% !important;}
+.butterfly:nth-child(6){top:35% !important;}
+
+/* SMOOTHER MOVEMENT */
+.butterfly {
+  transition: transform 0.5s ease;
+}
+
+/* =========================
+   🧾 RSVP + FOOTER FIX
+========================= */
+
+.rsvp-names {
+  margin-top: 50px;
+  text-align: center;
+}
+
+.footer {
+  margin-top: 30px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* REMOVE WEIRD OVERLAP */
+.card {
+  padding-bottom: 120px; /* 🔥 space for bottom floral */
+}
+
+/* =========================
+   🎯 FINAL LAYER FIX
+========================= */
+
+/* FLORAL BACK */
+.floral-top,
+.floral-bottom {
+  z-index: 1;
+}
+
+/* CONTENT */
+.card > *:not(.floral-top):not(.floral-bottom):not(.butterfly-container) {
+  z-index: 3;
+  position: relative;
+}
+
+/* BUTTERFLIES TOP */
+.butterfly-container {
+  z-index: 10;
+}
