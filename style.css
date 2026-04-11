@@ -162,9 +162,15 @@ h3 {
 .footer {
   margin-top: 25px;
   font-style: italic;
-  background: rgba(255,255,255,0.8);
-  padding: 10px;
-  border-radius: 20px;
+  background: transparent;   /* ❌ removed white box */
+  padding: 0;                /* remove spacing box feel */
+  border-radius: 0;
+  
+  font-family: 'Great Vibes', cursive; /* 🔥 cursive font */
+  font-size: 20px;
+  color: #333;
+
+  text-align: center;
 }
 
 /* COUPLE NAMES */
