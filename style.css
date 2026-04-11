@@ -295,23 +295,42 @@ h3 {
   100% { transform: translate(150px,60px); }
 }
 .rsvp-names {
-  margin-top: 30px;
-  padding: 20px;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.6);
+  margin-top: 40px;
   text-align: center;
+
+  background: transparent;   /* ❌ remove white */
+  box-shadow: none;          /* ❌ remove shadow */
+  padding: 0;                /* ❌ remove box spacing */
 }
 
+/* RSVP title */
 .rsvp-names h3 {
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: #666;
   margin-bottom: 10px;
-  font-size: 18px;
-  letter-spacing: 1px;
 }
 
-.rsvp-names p {
-  margin: 5px 0;
-  font-size: 18px;
-  font-weight: 500;
+/* small line */
+.rsvp-sub {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 8px;
 }
 
+/* NAMES (main highlight) */
+.rsvp-names .name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 28px;
+  margin: 6px 0;
+  color: #222;
+}
+
+/* soft elegant divider */
+.divider {
+  width: 50px;
+  height: 1.5px;
+  margin: 15px auto 0;
+  background: linear-gradient(to right, transparent, #d4af37, transparent);
+}
 /* ================= END ================= */
