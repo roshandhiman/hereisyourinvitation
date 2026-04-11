@@ -211,15 +211,7 @@ input:focus, textarea:focus {
   height: 150px;
   margin: 10px auto;
   border-radius: 50%;
-  border: 4px solid #d4af37;
   overflow: hidden;
-}
-
-.circle-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
 }
 
 /* FLORAL CORNERS */
