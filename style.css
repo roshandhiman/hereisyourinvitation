@@ -302,3 +302,29 @@ h3 { font-weight: normal; }
   height: 70px;
   background: #d4af37;
 }
+/* GOLDEN BORDER EFFECT */
+.card {
+  position: relative;
+}
+
+/* Outer thin gold line */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px solid rgba(212, 175, 55, 0.6); /* gold */
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Inner thin gold line */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 5;
+}
