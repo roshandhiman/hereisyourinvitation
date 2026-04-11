@@ -351,14 +351,16 @@ h3 { font-weight: normal; }
 
 /* ICON */
 .location-icon {
-  width: 45px;
+  width: 70px;   /* 🔥 bigger */
   position: absolute;
-  left: 20%;
-  top: -15px;
+  left: 15%;     /* adjust position */
+  top: -10px;
 
-  filter: drop-shadow(0 6px 12px rgba(212,175,55,0.5));
+  opacity: 0.95;
+  transform: rotate(-10deg); /* slight angle like design */
+
+  filter: drop-shadow(0 6px 12px rgba(212,175,55,0.6));
 }
-
 /* VENUE */
 .venue {
   font-size: 28px;
