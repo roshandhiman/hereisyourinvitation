@@ -412,3 +412,6 @@ h3 { font-weight: normal; }
   position: relative;
   z-index: 2;
 }
+.card {
+  border: none !important;
+}
