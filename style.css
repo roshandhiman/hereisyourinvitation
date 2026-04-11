@@ -206,14 +206,14 @@ input:focus, textarea:focus {
 }
 
 /* CIRCLE IMAGE */
-.circle-img {
-  width: 150px;
-  height: 150px;
-  margin: 10px auto;
-  border-radius: 50%;
-  overflow: hidden;
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.6); /* less white */
+  border-radius: 16px;
+  z-index: 0;
 }
-
 /* FLORAL CORNERS */
 .card::after {
   content: "";
