@@ -438,3 +438,34 @@ h3 { font-weight: normal; }
   position: relative;
   z-index: 2;
 }
+/* LOCATION TITLE FIX */
+.location-title {
+  position: relative;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* TEXT PERFECT CENTER */
+.location-title span {
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: #777;
+  position: relative;
+  z-index: 2;
+}
+
+/* ICON BIG + LEFT + BEHIND */
+.location-icon {
+  position: absolute;
+  left: 20%;          /* 🔥 move left */
+  top: 50%;
+  transform: translateY(-50%) rotate(-12deg);
+
+  width: 55px;        /* 🔥 bigger */
+  opacity: 0.9;
+
+  z-index: 1;         /* 🔥 behind text */
+  pointer-events: none;
+
+  filter: drop-shadow(0 6px 12px rgba(212,175,55,0.5));
+}
