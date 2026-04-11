@@ -340,24 +340,17 @@ h3 { font-weight: normal; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-
+  gap: 6px;
   font-size: 14px;
   letter-spacing: 4px;
   color: #777;
-
-  margin-bottom: 10px;
 }
 
-/* ICON */
 .location-icon {
-  width: 60px;   /* perfect size */
-  position: static; 
-  transform: translateY(-5px) rotate(-12deg);/* 🔥 THIS FIXES OVERLAP */
-
-  transform: rotate(-12deg);
-
-  filter: drop-shadow(0 6px 12px rgba(212,175,55,0.6));
+  width: 28px;   /* 🔥 small & clean */
+  position: static; /* 🔥 no overlap */
+  transform: translateY(-2px);
+  filter: drop-shadow(0 3px 6px rgba(212,175,55,0.5));
 }
 /* VENUE */
 .venue {
