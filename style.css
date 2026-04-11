@@ -388,3 +388,28 @@ h3 { font-weight: normal; }
   margin-top: 40px;
   margin-bottom: 60px; /* 🔥 gives breathing space */
 }
+/* 🔥 FIX: BUTTERFLIES ABOVE EVERYTHING */
+.butterfly-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20; /* 🔥 always top */
+}
+
+/* ensure each butterfly stays above */
+.butterfly {
+  position: absolute;
+  z-index: 20;
+}
+
+/* 🔥 KEEP FLORALS BELOW */
+.floral-top,
+.floral-bottom {
+  z-index: 1 !important;
+}
+
+/* 🔥 CONTENT MIDDLE */
+.card > *:not(.floral-top):not(.floral-bottom):not(.butterfly-container) {
+  position: relative;
+  z-index: 5;
+}
