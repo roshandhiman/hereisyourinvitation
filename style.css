@@ -328,3 +328,60 @@ h3 { font-weight: normal; }
   pointer-events: none;
   z-index: 5;
 }
+/* LOCATION SECTION */
+.location-section {
+  margin-top: 60px;
+  text-align: center;
+  position: relative;
+}
+
+/* TITLE */
+.location-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  position: relative;
+
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #777;
+}
+
+/* ICON */
+.location-icon {
+  width: 45px;
+  position: absolute;
+  left: 20%;
+  top: -15px;
+
+  filter: drop-shadow(0 6px 12px rgba(212,175,55,0.5));
+}
+
+/* VENUE */
+.venue {
+  font-size: 28px;
+  margin: 10px 0;
+  font-weight: 700;
+}
+
+/* ADDRESS */
+.address {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* BUTTON FIX */
+.map-btn {
+  margin-top: 10px;
+  padding: 14px 35px;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #d4af37, #f1d77a);
+  color: #000;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(212,175,55,0.4);
+}
