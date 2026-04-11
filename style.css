@@ -24,7 +24,7 @@ body {
 /* CARD */
 .card {
   width: 380px;
-  max-width: 92vw; /* 🔥 responsive fix */
+  max-width: 92vw;
   padding: 40px 25px;
   border-radius: 16px;
   text-align: center;
@@ -33,7 +33,6 @@ body {
   z-index: 2;
   overflow: hidden;
 
-  /* 🔥 CLEAN GLASS EFFECT (no ::before needed) */
   background:
     linear-gradient(rgba(255,255,255,0.65), rgba(255,255,255,0.65)),
     url('2.jpg') center/cover no-repeat;
@@ -47,13 +46,8 @@ h1 {
   text-shadow: 0 2px 10px rgba(0,0,0,0.15);
 }
 
-h2 {
-  margin: 20px 0;
-}
-
-h3 {
-  font-weight: normal;
-}
+h2 { margin: 20px 0; }
+h3 { font-weight: normal; }
 
 .invite {
   line-height: 1.6;
@@ -82,7 +76,6 @@ h3 {
   font-size: 34px;
   letter-spacing: 4px;
   color: #222;
-  text-shadow: 0 2px 6px rgba(0,0,0,0.15);
 }
 
 /* BUTTON */
@@ -142,9 +135,7 @@ h3 {
   margin: 10px 0;
 }
 
-.option input {
-  display: none;
-}
+.option input { display: none; }
 
 .option span {
   padding: 10px 20px;
@@ -162,14 +153,12 @@ h3 {
 .footer {
   margin-top: 25px;
   font-style: italic;
-  background: transparent;   /* ❌ removed white box */
-  padding: 0;                /* remove spacing box feel */
+  background: transparent;
+  padding: 0;
   border-radius: 0;
-  
-  font-family: 'Great Vibes', cursive; /* 🔥 cursive font */
+  font-family: 'Great Vibes', cursive;
   font-size: 20px;
   color: #333;
-
   text-align: center;
 }
 
@@ -195,25 +184,6 @@ h3 {
 .butterfly-container {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-}
-
-.butterfly {
-  position: absolute;
-  width: 35px;
-  opacity: 0.85;
-  animation: float 12s linear infinite;
-}
-
-@keyframes float {
-  0% { transform: translate(0,0); }
-  100% { transform: translate(200px,-150px); }
-}
-/* ================= BUTTERFLIES COMPLETE ================= */
-
-.butterfly-container {
-  position: absolute;
-  inset: 0;
   overflow: hidden;
   pointer-events: none;
   z-index: 3;
@@ -227,112 +197,66 @@ h3 {
   filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
 }
 
-/* POSITIONS + ANIMATIONS */
-.butterfly:nth-child(1) {
-  top: 10%; left: 5%;
-  animation: flyA 12s linear infinite;
-}
-
-.butterfly:nth-child(2) {
-  top: 30%; left: 80%;
-  animation: flyB 14s linear infinite;
-}
-
-.butterfly:nth-child(3) {
-  top: 60%; left: 10%;
-  animation: flyC 16s linear infinite;
-}
-
-.butterfly:nth-child(4) {
-  top: 80%; left: 70%;
-  animation: flyD 13s linear infinite;
-}
-
-.butterfly:nth-child(5) {
-  top: 50%; left: 40%;
-  animation: flyE 15s linear infinite;
-}
-
-.butterfly:nth-child(6) {
-  top: 20%; left: 60%;
-  animation: flyF 17s linear infinite;
-}
-
 /* ANIMATIONS */
-@keyframes flyA {
-  0% { transform: translate(0,0); }
-  50% { transform: translate(150px,-80px); }
-  100% { transform: translate(300px,50px); }
-}
+.butterfly:nth-child(1) { top: 10%; left: 5%; animation: flyA 12s linear infinite; }
+.butterfly:nth-child(2) { top: 30%; left: 80%; animation: flyB 14s linear infinite; }
+.butterfly:nth-child(3) { top: 60%; left: 10%; animation: flyC 16s linear infinite; }
+.butterfly:nth-child(4) { top: 80%; left: 70%; animation: flyD 13s linear infinite; }
+.butterfly:nth-child(5) { top: 50%; left: 40%; animation: flyE 15s linear infinite; }
+.butterfly:nth-child(6) { top: 20%; left: 60%; animation: flyF 17s linear infinite; }
 
-@keyframes flyB {
-  0% { transform: translate(0,0); }
-  50% { transform: translate(-120px,60px); }
-  100% { transform: translate(-250px,-40px); }
-}
+@keyframes flyA { 0%{transform:translate(0,0);}50%{transform:translate(150px,-80px);}100%{transform:translate(300px,50px);} }
+@keyframes flyB { 0%{transform:translate(0,0);}50%{transform:translate(-120px,60px);}100%{transform:translate(-250px,-40px);} }
+@keyframes flyC { 0%{transform:translate(0,0);}50%{transform:translate(100px,80px);}100%{transform:translate(200px,-60px);} }
+@keyframes flyD { 0%{transform:translate(0,0);}50%{transform:translate(-150px,-70px);}100%{transform:translate(-300px,40px);} }
+@keyframes flyE { 0%{transform:translate(0,0);}50%{transform:translate(120px,-40px);}100%{transform:translate(-100px,80px);} }
+@keyframes flyF { 0%{transform:translate(0,0);}50%{transform:translate(-80px,-100px);}100%{transform:translate(150px,60px);} }
 
-@keyframes flyC {
-  0% { transform: translate(0,0); }
-  50% { transform: translate(100px,80px); }
-  100% { transform: translate(200px,-60px); }
-}
-
-@keyframes flyD {
-  0% { transform: translate(0,0); }
-  50% { transform: translate(-150px,-70px); }
-  100% { transform: translate(-300px,40px); }
-}
-
-@keyframes flyE {
-  0% { transform: translate(0,0); }
-  50% { transform: translate(120px,-40px); }
-  100% { transform: translate(-100px,80px); }
-}
-
-@keyframes flyF {
-  0% { transform: translate(0,0); }
-  50% { transform: translate(-80px,-100px); }
-  100% { transform: translate(150px,60px); }
-}
+/* RSVP NAMES */
 .rsvp-names {
   margin-top: 40px;
   text-align: center;
-
-  background: transparent;   /* ❌ remove white */
-  box-shadow: none;          /* ❌ remove shadow */
-  padding: 0;                /* ❌ remove box spacing */
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
 }
 
-/* RSVP title */
 .rsvp-names h3 {
   font-size: 16px;
   letter-spacing: 3px;
   color: #666;
-  margin-bottom: 10px;
 }
 
-/* small line */
 .rsvp-sub {
   font-size: 14px;
   color: #777;
-  margin-bottom: 8px;
 }
 
-/* NAMES (main highlight) */
 .rsvp-names .name {
   font-family: 'Great Vibes', cursive;
   font-size: 28px;
-  margin: 6px 0;
-  color: #222;
 }
 
-/* soft elegant divider */
-.divider {
-  width: 50px;
-  height: 1.5px;
-  margin: 15px auto 0;
-  background: linear-gradient(to right, transparent, #d4af37, transparent);
+/* CALENDAR FIX */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  max-width: 320px;
+  margin: 10px auto 20px;
+  text-align: center;
 }
+
+.calendar div {
+  font-size: 14px;
+}
+
+.calendar .day {
+  font-size: 12px;
+  color: #666;
+}
+
+/* HIGHLIGHT HEART */
 .highlight {
   position: relative;
   font-weight: bold;
@@ -341,66 +265,40 @@ h3 {
 .highlight::after {
   content: "♡";
   position: absolute;
-  font-size: 45px;
+  font-size: 40px;
   color: #d4af37;
-  top: -20px;
+  top: -18px;
   left: 50%;
   transform: translateX(-50%);
 }
-.calendar {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr); /* 🔥 7 columns */
-  gap: 8px;
-  max-width: 320px;
-  margin: 0 auto 25px;
-  text-align: center;
-}
 
-/* Days (SUN MON...) */
-.calendar div:nth-child(-n+7) {
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: #666;
-}
-
-/* Dates */
-.calendar div {
-  padding: 6px 0;
-  font-size: 16px;
-}
+/* DATE SECTION */
 .date-bottom {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 40px;
   margin-top: 30px;
-  flex-direction: row; /* 🔥 force horizontal */
 }
 
-/* LEFT SIDE */
 .date-bottom .left,
 .date-bottom .right {
   text-align: center;
 }
 
-/* TEXT STYLE */
 .date-bottom p {
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: 3px;
   color: #777;
-  margin: 0;
 }
 
 .date-bottom h3 {
-  font-size: 28px;
-  margin-top: 8px;
-  font-weight: 500;
+  font-size: 26px;
+  margin-top: 5px;
 }
 
-/* GOLD DIVIDER */
 .divider-vertical {
   width: 2px;
   height: 70px;
   background: #d4af37;
 }
-/* ================= END ================= */
