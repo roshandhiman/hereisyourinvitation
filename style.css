@@ -1,3 +1,4 @@
+/* RESET */
 body {
   margin: 0;
   font-family: 'Playfair Display', serif;
@@ -25,7 +26,7 @@ body {
 .card {
   width: 380px;
   max-width: 92vw;
-  padding: 40px 25px;
+  padding: 40px 25px 100px; /* 🔥 bottom space fix */
   border-radius: 16px;
   text-align: center;
   box-shadow: 0 20px 50px rgba(0,0,0,0.25);
@@ -37,7 +38,6 @@ body {
     linear-gradient(rgba(255,255,255,0.65), rgba(255,255,255,0.65)),
     url('2.jpg') center/cover no-repeat;
 
-  /* GOLD BORDER */
   border: 2px solid rgba(212,175,55,0.6);
 }
 
@@ -53,12 +53,7 @@ body {
 }
 
 /* TEXT */
-h1 {
-  font-size: 34px;
-  margin: 10px 0;
-  letter-spacing: 1px;
-}
-
+h1 { font-size: 34px; margin: 10px 0; }
 h2 { margin: 20px 0; }
 h3 { font-weight: normal; }
 
@@ -89,17 +84,10 @@ h3 { font-weight: normal; }
   margin-top: 20px;
   padding: 12px 30px;
   border-radius: 40px;
-  background: linear-gradient(135deg, #3d5a40, #6b8f71);
-  color: #fff;
   text-decoration: none;
   transition: 0.3s;
 }
 
-.btn:hover {
-  transform: translateY(-2px) scale(1.03);
-}
-
-/* MAP BUTTON */
 .map-btn {
   background: linear-gradient(135deg, #d4af37, #f1d77a);
   color: #000;
@@ -108,23 +96,13 @@ h3 { font-weight: normal; }
   box-shadow: 0 10px 25px rgba(212,175,55,0.4);
 }
 
-/* COUPLE NAMES */
-.couple-names {
-  text-align: center;
-  margin: 20px 0;
+.btn:hover {
+  transform: translateY(-2px) scale(1.03);
 }
 
-.couple-names .name {
-  display: block;
-  font-size: 32px;
-  font-weight: 700;
-}
-
-.couple-names .and {
-  display: block;
-  font-size: 20px;
-  color: #c59d5f;
-}
+/* COUPLE */
+.couple-names .name { font-size: 32px; font-weight: 700; }
+.couple-names .and { color: #c59d5f; }
 
 /* CALENDAR */
 .calendar {
@@ -133,11 +111,6 @@ h3 { font-weight: normal; }
   gap: 8px;
   max-width: 320px;
   margin: 10px auto 20px;
-}
-
-.highlight {
-  position: relative;
-  font-weight: bold;
 }
 
 .highlight::after {
@@ -150,28 +123,19 @@ h3 { font-weight: normal; }
   transform: translateX(-50%);
 }
 
-/* DATE SECTION */
+/* DATE */
 .date-bottom {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 40px;
-  margin-top: 30px;
-}
-
-.date-bottom .left,
-.date-bottom .right {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
 .date-bottom p {
   font-size: 13px;
   letter-spacing: 3px;
-  color: #777;
   margin: 0;
+  color: #777;
 }
 
 .date-bottom h3 {
@@ -187,62 +151,22 @@ h3 { font-weight: normal; }
 
 .onwards {
   font-size: 11px;
-  letter-spacing: 3px;
   color: #777;
 }
 
 /* LOCATION */
-.location-section {
-  margin-top: 60px;
-  text-align: center;
-  position: relative;
-}
-
-.location-title {
-  position: relative;
-  margin-bottom: 15px;
-}
-
-.location-title span {
-  font-size: 14px;
-  letter-spacing: 4px;
-  color: #777;
-  position: relative;
-  z-index: 2;
-}
-
-/* ICON LEFT + BEHIND */
 .location-icon {
   position: absolute;
   left: 18%;
   top: 50%;
   transform: translateY(-50%) rotate(-12deg);
   width: 55px;
-  opacity: 0.9;
   z-index: 1;
-}
-
-/* VENUE */
-.venue {
-  font-size: 28px;
-  font-weight: 700;
-}
-
-.address {
-  font-size: 15px;
-  color: #555;
 }
 
 /* RSVP */
 .rsvp-names {
   margin-top: 40px;
-  text-align: center;
-}
-
-.rsvp-names h3 {
-  font-size: 16px;
-  letter-spacing: 3px;
-  color: #666;
 }
 
 .rsvp-names .name {
@@ -252,13 +176,47 @@ h3 { font-weight: normal; }
 
 /* FOOTER */
 .footer {
-  margin-top: 25px;
-  font-style: italic;
+  margin-top: 30px;
+  margin-bottom: 40px;
   font-family: 'Great Vibes', cursive;
   font-size: 20px;
 }
 
-/* BUTTERFLIES */
+/* 🌸 TOP FLORAL */
+.floral-top {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 160px;
+  background: url('fg.jpeg') center/cover no-repeat;
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
+  opacity: 0.9;
+  z-index: 1;
+}
+
+/* 🌸 PERFECT BOTTOM FLORAL */
+.floral-bottom {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+
+  background: url('fg.jpeg') center/cover no-repeat;
+  transform: scaleY(-1);
+
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 50%, transparent 100%);
+  opacity: 0.5; /* 🔥 softer = premium */
+
+  z-index: 1;
+}
+
+/* 🧠 CONTENT ABOVE FLORAL */
+.card > *:not(.floral-top):not(.floral-bottom):not(.butterfly-container) {
+  position: relative;
+  z-index: 3;
+}
+
+/* 🦋 BUTTERFLIES (FIXED CLEAN) */
 .butterfly-container {
   position: absolute;
   inset: 0;
@@ -272,144 +230,14 @@ h3 { font-weight: normal; }
   opacity: 0.9;
 }
 
-/* ANIMATION */
+/* 🔥 BETTER POSITIONS (NO BOTTOM CLUTTER) */
 .butterfly:nth-child(1){top:10%;left:5%;animation:flyA 12s infinite;}
-.butterfly:nth-child(2){top:30%;left:80%;animation:flyB 14s infinite;}
-.butterfly:nth-child(3){top:60%;left:10%;animation:flyC 16s infinite;}
-.butterfly:nth-child(4){top:80%;left:70%;animation:flyD 13s infinite;}
+.butterfly:nth-child(2){top:25%;left:80%;animation:flyB 14s infinite;}
+.butterfly:nth-child(3){top:45%;left:10%;animation:flyC 16s infinite;}
+.butterfly:nth-child(4){top:55%;left:70%;animation:flyD 13s infinite;}
 
-@keyframes flyA {50%{transform:translate(150px,-80px);}100%{transform:translate(300px,50px);}}
-@keyframes flyB {50%{transform:translate(-120px,60px);}100%{transform:translate(-250px,-40px);}}
-@keyframes flyC {50%{transform:translate(100px,80px);}100%{transform:translate(200px,-60px);}}
-@keyframes flyD {50%{transform:translate(-150px,-70px);}100%{transform:translate(-300px,40px);}}
-
-/* FLORAL TOP */
-.floral-top {
-  position: absolute;
-  top: 0;
-  width: 100%;
-  height: 180px;
-  background: url('fg.jpeg') center/cover no-repeat;
-  mask-image: linear-gradient(to bottom, black 70%, transparent);
-  opacity: 0.9;
-  z-index: 0;
-}
-
-/* FLORAL BOTTOM (REVERSED) */
-.floral-bottom {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 180px;
-  background: url('fg.jpeg') center/cover no-repeat;
-  transform: scaleY(-1);
-  mask-image: linear-gradient(to top, black 70%, transparent);
-  opacity: 0.9;
-  z-index: 0;
-}
-
-/* KEEP CONTENT ABOVE */
-.card > *:not(.floral-top):not(.floral-bottom) {
-  position: relative;
-  z-index: 3;
-}
-/* 🔥 FINAL FIX: FLORAL + LAYERING + CLEAN */
-
-/* REMOVE old pseudo conflicts */
-.card::before,
-.card::after {
-  content: none !important;
-}
-
-/* KEEP CARD CLEAN */
-.card {
-  position: relative;
-  overflow: hidden;
-}
-
-/* 🌸 TOP FLORAL */
-.floral-top {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 160px;
-
-  background: url('fg.jpeg') center/cover no-repeat;
-
-  mask-image: linear-gradient(to bottom, black 70%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
-
-  opacity: 0.9;
-  z-index: 1;
-}
-
-/* 🌸 BOTTOM FLORAL (PERFECT FIX) */
-/* 🔥 PREMIUM BOTTOM FLORAL (MATCH TOP PERFECTLY) */
-.floral-bottom {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 140px; /* 🔥 smaller = cleaner */
-
-  background: url('fg.jpeg') center/cover no-repeat;
-
-  transform: scaleY(-1);
-
-  /* 🔥 smoother fade like top */
-  mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 60%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 60%, transparent 100%);
-
-  opacity: 0.6; /* 🔥 lighter = elegant */
-
-  z-index: 1;
-}
-
-/* 🧠 MAIN CONTENT ABOVE */
-.card > *:not(.floral-top):not(.floral-bottom):not(.butterfly-container) {
-  position: relative;
-  z-index: 3;
-}
-
-/* 🦋 BUTTERFLIES TOPMOST */
-.butterfly-container {
-  z-index: 5;
-}
-
-/* 🔥 FIX: BOTTOM TEXT SAFE SPACE */
-.rsvp-names,
-.footer {
-  position: relative;
-  z-index: 3;
-  margin-bottom: 80px; /* 👈 prevents overlap */
-}
-.footer {
-  margin-top: 40px;
-  margin-bottom: 60px; /* 🔥 gives breathing space */
-}
-/* 🔥 FIX: BUTTERFLIES ABOVE EVERYTHING */
-.butterfly-container {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 20; /* 🔥 always top */
-}
-
-/* ensure each butterfly stays above */
-.butterfly {
-  position: absolute;
-  z-index: 20;
-}
-
-/* 🔥 KEEP FLORALS BELOW */
-.floral-top,
-.floral-bottom {
-  z-index: 1 !important;
-}
-
-/* 🔥 CONTENT MIDDLE */
-.card > *:not(.floral-top):not(.floral-bottom):not(.butterfly-container) {
-  position: relative;
-  z-index: 5;
-}
+/* SMOOTH ANIMATION */
+@keyframes flyA {50%{transform:translate(150px,-80px);}100%{transform:translate(300px,20px);}}
+@keyframes flyB {50%{transform:translate(-120px,60px);}100%{transform:translate(-250px,-20px);}}
+@keyframes flyC {50%{transform:translate(100px,60px);}100%{transform:translate(200px,-40px);}}
+@keyframes flyD {50%{transform:translate(-150px,-50px);}100%{transform:translate(-250px,20px);}}
