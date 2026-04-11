@@ -1,5 +1,5 @@
 // TIMER
-const targetDate = new Date("July 7, 2026 19:00:00").getTime();
+const targetDate = new Date("May 7, 2026 19:00:00").getTime();
 
 setInterval(() => {
   const now = new Date().getTime();
