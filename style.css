@@ -536,3 +536,44 @@ h3 { font-weight: normal; }
   opacity: 0.9;
   z-index: 0;
 }
+/* TOP FLORAL */
+.floral-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 180px;
+
+  background: url('fg.jpeg') center/cover no-repeat;
+
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
+
+  opacity: 0.9;
+  z-index: 0;
+}
+
+/* BOTTOM FLORAL (REVERSED) */
+.floral-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 180px;
+
+  background: url('fg.jpeg') center/cover no-repeat;
+
+  transform: scaleY(-1);
+
+  mask-image: linear-gradient(to top, black 70%, transparent);
+  -webkit-mask-image: linear-gradient(to top, black 70%, transparent);
+
+  opacity: 0.9;
+  z-index: 0;
+}
+
+/* KEEP TEXT ABOVE */
+.card * {
+  position: relative;
+  z-index: 1;
+}
