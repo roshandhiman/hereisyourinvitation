@@ -1,9 +1,15 @@
 // TIMER
 const targetDate = new Date("May 7, 2026 19:00:00").getTime();
 
-setInterval(() => {
+const timer = setInterval(() => {
   const now = new Date().getTime();
   const gap = targetDate - now;
+
+  if (gap <= 0) {
+    clearInterval(timer);
+    document.getElementById("timer").innerHTML = "🎉 Event Started!";
+    return;
+  }
 
   const days = Math.floor(gap / (1000 * 60 * 60 * 24));
   const hours = Math.floor((gap / (1000 * 60 * 60)) % 24);
@@ -13,7 +19,6 @@ setInterval(() => {
   document.getElementById("timer").innerHTML =
     `${days}d : ${hours}h : ${mins}m : ${secs}s`;
 }, 1000);
-
 
 // FORM SUBMIT (ONLY ONE HANDLER)
 document.getElementById("rsvpForm").addEventListener("submit", async (e) => {
