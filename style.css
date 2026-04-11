@@ -347,4 +347,25 @@ h3 {
   left: 50%;
   transform: translateX(-50%);
 }
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 🔥 7 columns */
+  gap: 8px;
+  max-width: 320px;
+  margin: 0 auto 25px;
+  text-align: center;
+}
+
+/* Days (SUN MON...) */
+.calendar div:nth-child(-n+7) {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #666;
+}
+
+/* Dates */
+.calendar div {
+  padding: 6px 0;
+  font-size: 16px;
+}
 /* ================= END ================= */
