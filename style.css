@@ -207,17 +207,19 @@ input:focus, textarea:focus {
 
 /* CIRCLE IMAGE */
 .circle-img {
-  width: 140px;              /* 🔥 bigger image */
-  height: 140px;
+  width: 150px;
+  height: 150px;
+  margin: 10px auto;
   border-radius: 50%;
-  background: url('your-image.jpg') center/cover no-repeat;
+  border: 4px solid #d4af37;
+  overflow: hidden;
+}
 
-  margin: 10px auto 15px;    /* 🔥 reduced gap (top & bottom) */
-
-  border: 4px solid #d4af37; /* golden ring */
-  padding: 4px;              /* 🔥 brings ring closer to image */
-
-  box-sizing: content-box;   /* important for spacing */
+.circle-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* FLORAL CORNERS */
