@@ -313,3 +313,71 @@ h3 { font-weight: normal; }
   position: relative;
   z-index: 3;
 }
+/* 🔥 FINAL FIX: FLORAL + LAYERING + CLEAN */
+
+/* REMOVE old pseudo conflicts */
+.card::before,
+.card::after {
+  content: none !important;
+}
+
+/* KEEP CARD CLEAN */
+.card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 🌸 TOP FLORAL */
+.floral-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 160px;
+
+  background: url('fg.jpeg') center/cover no-repeat;
+
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
+
+  opacity: 0.9;
+  z-index: 1;
+}
+
+/* 🌸 BOTTOM FLORAL (PERFECT FIX) */
+.floral-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 160px;
+
+  background: url('fg.jpeg') center/cover no-repeat;
+
+  transform: scaleY(-1);
+
+  mask-image: linear-gradient(to top, black 70%, transparent);
+  -webkit-mask-image: linear-gradient(to top, black 70%, transparent);
+
+  opacity: 0.9;
+  z-index: 1;
+}
+
+/* 🧠 MAIN CONTENT ABOVE */
+.card > *:not(.floral-top):not(.floral-bottom):not(.butterfly-container) {
+  position: relative;
+  z-index: 3;
+}
+
+/* 🦋 BUTTERFLIES TOPMOST */
+.butterfly-container {
+  z-index: 5;
+}
+
+/* 🔥 FIX: BOTTOM TEXT SAFE SPACE */
+.rsvp-names,
+.footer {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 80px; /* 👈 prevents overlap */
+}
