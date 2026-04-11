@@ -203,3 +203,90 @@ h3 {
   0% { transform: translate(0,0); }
   100% { transform: translate(200px,-150px); }
 }
+/* ================= BUTTERFLIES COMPLETE ================= */
+
+.butterfly-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.butterfly {
+  position: absolute;
+  width: 35px;
+  opacity: 0.9;
+  will-change: transform;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+}
+
+/* POSITIONS + ANIMATIONS */
+.butterfly:nth-child(1) {
+  top: 10%; left: 5%;
+  animation: flyA 12s linear infinite;
+}
+
+.butterfly:nth-child(2) {
+  top: 30%; left: 80%;
+  animation: flyB 14s linear infinite;
+}
+
+.butterfly:nth-child(3) {
+  top: 60%; left: 10%;
+  animation: flyC 16s linear infinite;
+}
+
+.butterfly:nth-child(4) {
+  top: 80%; left: 70%;
+  animation: flyD 13s linear infinite;
+}
+
+.butterfly:nth-child(5) {
+  top: 50%; left: 40%;
+  animation: flyE 15s linear infinite;
+}
+
+.butterfly:nth-child(6) {
+  top: 20%; left: 60%;
+  animation: flyF 17s linear infinite;
+}
+
+/* ANIMATIONS */
+@keyframes flyA {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(150px,-80px); }
+  100% { transform: translate(300px,50px); }
+}
+
+@keyframes flyB {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(-120px,60px); }
+  100% { transform: translate(-250px,-40px); }
+}
+
+@keyframes flyC {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(100px,80px); }
+  100% { transform: translate(200px,-60px); }
+}
+
+@keyframes flyD {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(-150px,-70px); }
+  100% { transform: translate(-300px,40px); }
+}
+
+@keyframes flyE {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(120px,-40px); }
+  100% { transform: translate(-100px,80px); }
+}
+
+@keyframes flyF {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(-80px,-100px); }
+  100% { transform: translate(150px,60px); }
+}
+
+/* ================= END ================= */
