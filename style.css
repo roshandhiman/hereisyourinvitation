@@ -419,3 +419,22 @@ h3 { font-weight: normal; }
   position: relative;
   z-index: 1;
 }
+/* 🔥 FIX BUTTERFLIES VISIBILITY */
+.butterfly-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10; /* ✅ ABOVE everything */
+}
+
+.butterfly {
+  position: absolute;
+  z-index: 10; /* ✅ ensure visible */
+}
+
+/* 🔥 KEEP ONLY TEXT ABOVE FLORAL, NOT BUTTERFLIES */
+.card > *:not(.butterfly-container) {
+  position: relative;
+  z-index: 2;
+}
