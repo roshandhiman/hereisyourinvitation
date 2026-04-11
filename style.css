@@ -476,3 +476,42 @@ h3 { font-weight: normal; }
   color: #777;
   margin-top: 5px;
 }
+.date-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;   /* 🔥 vertical center fix */
+  gap: 40px;
+  margin-top: 30px;
+}
+
+/* BOTH SIDES SAME HEIGHT + ALIGN */
+.date-bottom .left,
+.date-bottom .right {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* REMOVE EXTRA PUSH */
+.date-bottom h3 {
+  font-size: 26px;
+  margin: 5px 0 0;   /* 🔥 fix spacing */
+}
+
+/* LABEL (MAY / STARTING) */
+.date-bottom p {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #777;
+  margin: 0;   /* 🔥 remove default gap */
+}
+
+/* ONWARDS FIX */
+.onwards {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #777;
+  margin-top: 2px;
+}
