@@ -340,24 +340,22 @@ h3 { font-weight: normal; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 10px;
-  position: relative;
+  gap: 12px;
 
   font-size: 14px;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   color: #777;
+
+  margin-bottom: 10px;
 }
 
 /* ICON */
 .location-icon {
-  width: 70px;   /* 🔥 bigger */
-  position: absolute;
-  left: 15%;     /* adjust position */
-  top: -10px;
+  width: 60px;   /* perfect size */
+  position: static; 
+  transform: translateY(-5px) rotate(-12deg);/* 🔥 THIS FIXES OVERLAP */
 
-  opacity: 0.95;
-  transform: rotate(-10deg); /* slight angle like design */
+  transform: rotate(-12deg);
 
   filter: drop-shadow(0 6px 12px rgba(212,175,55,0.6));
 }
