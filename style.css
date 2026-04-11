@@ -333,4 +333,18 @@ h3 {
   margin: 15px auto 0;
   background: linear-gradient(to right, transparent, #d4af37, transparent);
 }
+.highlight {
+  position: relative;
+  font-weight: bold;
+}
+
+.highlight::after {
+  content: "♡";
+  position: absolute;
+  font-size: 45px;
+  color: #d4af37;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
 /* ================= END ================= */
