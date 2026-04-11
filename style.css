@@ -548,3 +548,22 @@ input:focus, textarea:focus {
   display: block;
   margin: 20px auto 0;
 }
+.couple-names {
+  text-align: center;
+  margin: 20px 0;
+  font-family: 'Playfair Display', serif;
+}
+
+.couple-names .name {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.couple-names .and {
+  display: block;
+  font-size: 20px;
+  margin: 5px 0;
+  color: #c59d5f; /* gold vibe */
+}
