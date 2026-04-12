@@ -1,5 +1,6 @@
-// TIMER
 <script>
+
+// TIMER
 const targetDate = new Date("May 7, 2026 19:00:00").getTime();
 
 setInterval(() => {
@@ -17,15 +18,15 @@ setInterval(() => {
     `${days.toString().padStart(3, '0')}:${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
 
 }, 1000);
-</script>
 
-// FORM SUBMIT (ONLY ONE HANDLER)
-document.getElementById("rsvpForm").addEventListener("submit", async (e) => {
+
+// FORM SUBMIT
+document.getElementById("rsvpForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  const name = document.getElementById("name").value.trim();
+  const name = document.getElementById("name")?.value.trim();
   const attendingEl = document.querySelector("input[name='attend']:checked");
-  const guests = document.getElementById("guests").value;
+  const guests = document.getElementById("guests")?.value;
 
   if (!name || !attendingEl) {
     alert("Please fill all details");
@@ -46,3 +47,5 @@ document.getElementById("rsvpForm").addEventListener("submit", async (e) => {
   alert("RSVP Submitted 💖");
   e.target.reset();
 });
+
+</script>
