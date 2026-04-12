@@ -1,24 +1,23 @@
 // TIMER
+<script>
 const targetDate = new Date("May 7, 2026 19:00:00").getTime();
 
-const timer = setInterval(() => {
+setInterval(() => {
   const now = new Date().getTime();
-  const gap = targetDate - now;
+  const diff = targetDate - now;
 
-  if (gap <= 0) {
-    clearInterval(timer);
-    document.getElementById("timer").innerHTML = "🎉 Event Started!";
-    return;
-  }
+  if (diff <= 0) return;
 
-  const days = Math.floor(gap / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((gap / (1000 * 60 * 60)) % 24);
-  const mins = Math.floor((gap / (1000 * 60)) % 60);
-  const secs = Math.floor((gap / 1000) % 60);
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
 
-  document.getElementById("timer").innerHTML =
-    `${days}d : ${hours}h : ${mins}m : ${secs}s`;
+  document.getElementById("timeRow").innerText =
+    `${days.toString().padStart(3, '0')}:${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
 }, 1000);
+</script>
 
 // FORM SUBMIT (ONLY ONE HANDLER)
 document.getElementById("rsvpForm").addEventListener("submit", async (e) => {
