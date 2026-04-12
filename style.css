@@ -497,3 +497,30 @@ h3 { font-weight: normal; }
   color: #777;
   margin-top: 5px;
 }
+/* 🌸 SIDE FLOWERS */
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 120px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25; /* 🔥 light subtle look */
+}
+
+/* LEFT SIDE */
+.card::before {
+  left: 0;
+  background: url('left-flower.png') no-repeat center left;
+  background-size: contain;
+}
+
+/* RIGHT SIDE */
+.card::after {
+  right: 0;
+  background: url('right-flower.png') no-repeat center right;
+  background-size: contain;
+  transform: scaleX(-1); /* mirror for symmetry */
+}
