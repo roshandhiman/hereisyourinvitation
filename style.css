@@ -476,3 +476,24 @@ h3 { font-weight: normal; }
   color: #777;
   margin-top: 5px;
 }
+.countdown {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.time-row {
+  font-size: 32px;
+  letter-spacing: 4px;
+  font-weight: 600;
+  color: #333;
+}
+
+.label-row {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #777;
+  margin-top: 5px;
+}
