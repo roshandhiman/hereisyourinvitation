@@ -513,14 +513,14 @@ h3 { font-weight: normal; }
 /* LEFT SIDE */
 .card::before {
   left: 0;
-  background: url('left-flower.png') no-repeat center left;
+  background: url('left-flower.jpeg') no-repeat center left;
   background-size: contain;
 }
 
 /* RIGHT SIDE */
 .card::after {
   right: 0;
-  background: url('right-flower.png') no-repeat center right;
+  background: url('right-flower.jpeg') no-repeat center right;
   background-size: contain;
   transform: scaleX(-1); /* mirror for symmetry */
 }
