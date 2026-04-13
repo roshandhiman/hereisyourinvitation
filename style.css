@@ -1,53 +1,114 @@
+/* ===== BASE ===== */
 body {
   margin: 0;
   font-family: 'Playfair Display', serif;
+  color: #4a2c2a;
+  height: 100%;
 }
 
-/* OUTER BACKGROUND */
+html {
+  height: 100%;
+}
+
+/* ===== OUTER BACKGROUND ===== */
 .outer-bg {
-  background: url('1.jpg') center/cover no-repeat fixed;
+  background: url('1.jpg') center / cover no-repeat fixed;
   position: relative;
   min-height: 100vh;
   display: flex;
   justify-content: center;
+  align-items: center;
   padding: 40px 10px;
 }
 
+/* Soft pink overlay via pseudo-element — NO gradient+image mix */
 .outer-bg::before {
   content: "";
   position: absolute;
   inset: 0;
+  background-color: rgba(255, 228, 236, 0.52);
   backdrop-filter: blur(1px);
-  background: rgba(255, 255, 255, 0.4);
+  z-index: 0;
 }
 
-/* CARD */
+/* ===== CARD ===== */
 .card {
   width: 380px;
   max-width: 92vw;
   padding: 40px 25px;
-  border-radius: 16px;
+  border-radius: 18px;
   text-align: center;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 20px 50px rgba(180, 80, 100, 0.13);
   position: relative;
   z-index: 2;
   overflow: visible;
-
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)),
-    url('2.jpg') center/cover no-repeat;
 }
 
-/* TEXT */
+/* Card background image — pure image, no gradient mixed in */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 14px;
+  border: 3px solid #d4af37;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 30px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(212, 175, 55, 0.8);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Card bg image layer — pure image */
+.card {
+  background-image: url('2.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Soft pink overlay ON the card via a dedicated element trick — use the golden-line-outer as a full overlay layer */
+.card .golden-line-outer {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 240, 245, 0.88);
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 0;
+}
+
+.card .golden-line-inner {
+  display: none;
+}
+
+/* ===== TEXT LAYERS ===== */
+.card * {
+  position: relative;
+  z-index: 1;
+}
+
+.card>*:not(.butterfly-container) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== HEADINGS ===== */
 h1 {
   font-size: 34px;
   margin: 10px 0;
   letter-spacing: 1px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  color: #5c2a3a;
 }
 
 h2 {
   margin: 20px 0;
+  color: #5c2a3a;
 }
 
 h3 {
@@ -59,20 +120,16 @@ h3 {
   margin: 20px 0;
 }
 
-/* IMAGE */
+/* ===== CIRCLE IMAGE ===== */
 .circle-img {
   width: 150px;
   height: 150px;
   margin: 10px auto;
   border-radius: 50%;
   overflow: hidden;
-
   background: transparent;
-  /* ❌ white hatao */
   border: none;
-  /* already removed */
   box-shadow: none;
-  /* ❌ glow hatao */
 }
 
 .circle-img img {
@@ -81,7 +138,7 @@ h3 {
   object-fit: cover;
 }
 
-/* TIMER */
+/* ===== TIMER ===== */
 #timer {
   margin: 25px 0;
   font-size: 34px;
@@ -89,7 +146,53 @@ h3 {
   color: #222;
 }
 
-/* BUTTON */
+.countdown {
+  width: 100%;
+  max-width: 320px;
+  margin: 40px auto;
+  padding: 25px 20px;
+  border-radius: 20px;
+  box-sizing: border-box;
+  border: 2px solid rgba(212, 175, 55, 0.45);
+  background-color: rgba(255, 240, 246, 0.82);
+  backdrop-filter: blur(20px) saturate(1.6);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(180, 80, 100, 0.08), inset 0 0 16px rgba(212, 175, 55, 0.07);
+  position: relative;
+  z-index: 10;
+}
+
+.time-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-size: 34px;
+  font-weight: 700;
+  color: #5c430d;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  text-align: center;
+}
+
+.label-row {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a07080;
+  margin-top: 5px;
+  width: 100%;
+}
+
+/* ===== BUTTON ===== */
 .btn {
   display: inline-block;
   margin-top: 20px;
@@ -106,14 +209,19 @@ h3 {
   transform: translateY(-2px) scale(1.03);
 }
 
-/* MAP BUTTON */
 .map-btn {
+  margin-top: 10px;
+  padding: 14px 35px;
+  border-radius: 40px;
   background: linear-gradient(135deg, #d4af37, #f1d77a);
   color: #000;
   font-weight: bold;
+  letter-spacing: 1px;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35);
 }
 
-/* RSVP */
+/* ===== RSVP ===== */
 .rsvp {
   margin-top: 40px;
   padding: 25px 20px;
@@ -138,7 +246,6 @@ h3 {
   box-sizing: border-box;
 }
 
-/* YES / NO */
 .rsvp-options {
   display: flex;
   justify-content: center;
@@ -162,7 +269,7 @@ h3 {
   color: white;
 }
 
-/* FOOTER */
+/* ===== FOOTER ===== */
 .footer {
   margin-top: 25px;
   font-style: italic;
@@ -171,11 +278,11 @@ h3 {
   border-radius: 0;
   font-family: 'Great Vibes', cursive;
   font-size: 20px;
-  color: #333;
+  color: #7a3a4a;
   text-align: center;
 }
 
-/* COUPLE NAMES */
+/* ===== COUPLE NAMES ===== */
 .couple-names {
   text-align: center;
   margin: 20px 0;
@@ -193,13 +300,13 @@ h3 {
   color: #c59d5f;
 }
 
-/* BUTTERFLIES */
+/* ===== BUTTERFLIES ===== */
 .butterfly-container {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 3;
+  z-index: 10;
 }
 
 .butterfly {
@@ -208,9 +315,9 @@ h3 {
   opacity: 0.9;
   will-change: transform;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+  z-index: 10;
 }
 
-/* ANIMATIONS */
 .butterfly:nth-child(1) {
   top: 10%;
   left: 5%;
@@ -331,7 +438,7 @@ h3 {
   }
 }
 
-/* RSVP NAMES */
+/* ===== RSVP NAMES ===== */
 .rsvp-names {
   margin-top: 40px;
   text-align: center;
@@ -343,7 +450,7 @@ h3 {
 .rsvp-names h3 {
   font-size: 16px;
   letter-spacing: 3px;
-  color: #666;
+  color: #a07080;
 }
 
 .rsvp-sub {
@@ -356,7 +463,7 @@ h3 {
   font-size: 28px;
 }
 
-/* CALENDAR FIX */
+/* ===== CALENDAR ===== */
 .calendar {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -372,10 +479,9 @@ h3 {
 
 .calendar .day {
   font-size: 12px;
-  color: #666;
+  color: #888;
 }
 
-/* HIGHLIGHT HEART */
 .highlight {
   position: relative;
   font-weight: bold;
@@ -391,7 +497,7 @@ h3 {
   transform: translateX(-50%);
 }
 
-/* DATE SECTION */
+/* ===== DATE SECTION ===== */
 .date-bottom {
   display: flex;
   justify-content: center;
@@ -408,7 +514,7 @@ h3 {
 .date-bottom p {
   font-size: 13px;
   letter-spacing: 3px;
-  color: #777;
+  color: #a07080;
 }
 
 .date-bottom h3 {
@@ -422,225 +528,84 @@ h3 {
   background: #d4af37;
 }
 
-/* Golden border and florals moved to bottom to avoid conflicts */
-/* LOCATION SECTION */
+/* ===== LOCATION ===== */
 .location-section {
   margin-top: 60px;
   text-align: center;
   position: relative;
 }
 
-/* TITLE */
 .location-title {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* center whole thing */
   gap: 8px;
   position: relative;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
 }
 
-/* TEXT PERFECT CENTER */
 .location-title span {
   text-align: center;
   font-size: 14px;
   letter-spacing: 4px;
-  color: #777;
+  color: #a07080;
+  position: relative;
+  z-index: 2;
 }
 
-/* ICON LEFT SIDE (not above) */
 .location-icon {
-  width: 35px;
   position: absolute;
-  left: 25%;
-  /* 🔥 adjust this for exact placement */
+  left: 20%;
   top: 50%;
-  transform: translateY(-50%) rotate(-10deg);
-
-  filter: drop-shadow(0 4px 8px rgba(212, 175, 55, 0.6));
+  transform: translateY(-50%) rotate(-12deg);
+  width: 55px;
+  opacity: 0.9;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(212, 175, 55, 0.5));
 }
 
-/* VENUE */
 .venue {
   font-size: 28px;
   margin: 10px 0;
   font-weight: 700;
 }
 
-/* ADDRESS */
 .address {
   font-size: 15px;
-  color: #555;
+  color: #7a4a55;
   margin-bottom: 20px;
 }
 
-/* BUTTON FIX */
-.map-btn {
-  margin-top: 10px;
-  padding: 14px 35px;
-  border-radius: 40px;
-  background: linear-gradient(135deg, #d4af37, #f1d77a);
-  color: #000;
-  font-weight: bold;
-  letter-spacing: 1px;
-  text-decoration: none;
-  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
-}
-
-/* Florals moved to bottom */
-
-/* 🔥 KEEP TEXT ABOVE */
-.card * {
-  position: relative;
-  z-index: 1;
-}
-
-/* 🔥 FIX BUTTERFLIES VISIBILITY */
-.butterfly-container {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 10;
-  /* ✅ ABOVE everything */
-}
-
-.butterfly {
-  position: absolute;
-  z-index: 10;
-  /* ✅ ensure visible */
-}
-
-/* 🔥 KEEP ONLY TEXT ABOVE FLORAL, NOT BUTTERFLIES */
-.card>*:not(.butterfly-container) {
-  position: relative;
-  z-index: 2;
-}
-
-/* LOCATION TITLE FIX */
-.location-title {
-  position: relative;
-  text-align: center;
-  margin-bottom: 15px;
-}
-
-/* TEXT PERFECT CENTER */
-.location-title span {
-  font-size: 14px;
-  letter-spacing: 4px;
-  color: #777;
-  position: relative;
-  z-index: 2;
-}
-
-/* ICON BIG + LEFT + BEHIND */
-.location-icon {
-  position: absolute;
-  left: 20%;
-  /* 🔥 move left */
-  top: 50%;
-  transform: translateY(-50%) rotate(-12deg);
-
-  width: 55px;
-  /* 🔥 bigger */
-  opacity: 0.9;
-
-  z-index: 1;
-  /* 🔥 behind text */
-  pointer-events: none;
-
-  filter: drop-shadow(0 6px 12px rgba(212, 175, 55, 0.5));
-}
-
+/* ===== ONWARDS ===== */
 .onwards {
   display: block;
   font-size: 12px;
   letter-spacing: 3px;
-  color: #777;
+  color: #a07080;
   margin-top: 5px;
 }
 
-.countdown {
-  text-align: center;
-  margin: 40px auto;
-  padding: 25px 20px;
-  background: rgba(255, 255, 255, 0.75);
-  /* Brighter glass */
-  backdrop-filter: blur(20px) saturate(1.8);
-  /* Stronger glass effect */
-  border-radius: 20px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1), inset 0 0 20px rgba(212, 175, 55, 0.1);
-  max-width: 360px;
-  border: 2px solid rgba(212, 175, 55, 0.4);
-  /* Gold border for timer */
-  position: relative;
-  z-index: 10;
-}
-
-.time-row {
-  font-size: 36px;
-  /* Bigger */
-  letter-spacing: 5px;
-  font-weight: 700;
-  color: #5c430d;
-  /* Deep golden brown for perfect contrast */
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.label-row {
-  display: flex;
-  justify-content: center;
-  gap: 28px;
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: #777;
-  margin-top: 5px;
-}
-
-/* 🌸 SIDE FLOWERS - BOLD & FAT */
+/* ===== FLORALS ===== */
+/* Left and right florals hidden — they bleed over card content */
 .card .floral-left,
 .card .floral-right {
-  position: absolute;
-  top: 0;
-  width: 240px;
-  /* Fat */
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 1;
-  filter: saturate(1.6) contrast(1.3) brightness(1.1) drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+  display: none;
 }
 
-.card .floral-left {
-  left: -60px;
-  /* More overflow */
-  background: url('left-flower.jpeg') no-repeat center left /45% no-repeat;
-  background-size: contain;
-}
-
-.card .floral-right {
-  right: -60px;
-  background: url('right-flower.jpeg') no-repeat center right/95% no-repeat;
-  background-size: contain;
-  transform: scaleX(-1);
-}
-
-/* 🌸 TOP & BOTTOM FLORAL - BOLD */
 .card .floral-top {
   position: absolute;
   top: -40px;
   left: 0;
   width: 100%;
-  height: 390px;
-  background:
-
-    url('fg.jpeg') center top / cover no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent);
-  mask-image: linear-gradient(to bottom, black 85%, transparent);
-  opacity: 1;
+  height: 280px;
+  background: url('fg.jpeg') center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+  opacity: 0.85;
   z-index: 0;
-  filter: saturate(1.4) contrast(1.2) drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
+  pointer-events: none;
+  filter: saturate(1.3) contrast(1.1);
 }
 
 .card .floral-bottom {
@@ -648,94 +613,21 @@ h3 {
   bottom: -40px;
   left: 0;
   width: 100%;
-  height: 360px;
+  height: 280px;
   background: url('fg.jpeg') center bottom / cover no-repeat;
   transform: rotate(180deg);
-  -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent);
-  mask-image: linear-gradient(to bottom, black 85%, transparent);
-  opacity: 1;
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+  opacity: 0.85;
   z-index: 0;
-  filter: saturate(1.4) contrast(1.2) drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
-}
-
-
-/* 🔥 PREMIUM DOUBLE GOLD BORDER (AUTO APPLY) */
-.card {
-  position: relative;
-  border-radius: 18px;
-  overflow: hidden;
-}
-
-/* OUTER BORDER */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  border-radius: 14px;
-  border: 3px solid #d4af37;
   pointer-events: none;
-  z-index: 5;
+  filter: saturate(1.3) contrast(1.1);
 }
 
-/* INNER BORDER */
-.card::after {
-  content: "";
-  position: absolute;
-  inset: 30px;
-  border-radius: 12px;
-  border: 1.5px solid rgba(212, 175, 55, 0.8);
-  pointer-events: none;
-  z-index: 5;
-}
-
-/* 🔥 FIX TIMER BOX PERFECT CENTER + EVEN BORDER */
-.countdown {
-  width: 100%;
-  max-width: 320px;
-  margin: 40px auto;
-
-  padding: 25px 20px;
-
-  border-radius: 20px;
-
-  box-sizing: border-box;
-  /* ✅ IMPORTANT FIX */
-
-  border: 2px solid rgba(212, 175, 55, 0.5);
-
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(20px) saturate(1.8);
-
-  text-align: center;
-
-  display: flex;
-  /* ✅ center content */
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.time-row {
-  width: 100%;
-  text-align: center;
-}
-
-.label-row {
-  width: 100%;
-  justify-content: center;
-}
-
-/* 🔥 FORCE TIMER IN ONE LINE */
-.time-row {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-
-  flex-wrap: nowrap;
-  /* ❌ no wrapping */
-  white-space: nowrap;
-  /* ❌ no line break */
-
-  font-size: 34px;
+/* ===== DIVIDER ===== */
+.divider {
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #d4af37, transparent);
+  margin: 16px auto 0;
 }
