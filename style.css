@@ -18,7 +18,7 @@ body {
   position: absolute;
   inset: 0;
   backdrop-filter: blur(6px);
-  background: rgba(255,255,255,0.4);
+  background: rgba(255, 255, 255, 0.4);
 }
 
 /* CARD */
@@ -28,13 +28,13 @@ body {
   padding: 40px 25px;
   border-radius: 16px;
   text-align: center;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
   position: relative;
   z-index: 2;
-  overflow: hidden;
+  overflow: visible;
 
   background:
-    linear-gradient(rgba(255,255,255,0.65), rgba(255,255,255,0.65)),
+    linear-gradient(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)),
     url('2.jpg') center/cover no-repeat;
 }
 
@@ -43,11 +43,16 @@ h1 {
   font-size: 34px;
   margin: 10px 0;
   letter-spacing: 1px;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }
 
-h2 { margin: 20px 0; }
-h3 { font-weight: normal; }
+h2 {
+  margin: 20px 0;
+}
+
+h3 {
+  font-weight: normal;
+}
 
 .invite {
   line-height: 1.6;
@@ -61,7 +66,13 @@ h3 { font-weight: normal; }
   margin: 10px auto;
   border-radius: 50%;
   overflow: hidden;
-  background: white;
+
+  background: transparent;
+  /* ❌ white hatao */
+  border: none;
+  /* already removed */
+  box-shadow: none;
+  /* ❌ glow hatao */
 }
 
 .circle-img img {
@@ -108,7 +119,7 @@ h3 { font-weight: normal; }
   padding: 25px 20px;
   border-radius: 20px;
   background: linear-gradient(145deg, #f5f1ea, #ebe5dc);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
   text-align: center;
 }
 
@@ -135,7 +146,9 @@ h3 { font-weight: normal; }
   margin: 10px 0;
 }
 
-.option input { display: none; }
+.option input {
+  display: none;
+}
 
 .option span {
   padding: 10px 20px;
@@ -144,7 +157,7 @@ h3 { font-weight: normal; }
   cursor: pointer;
 }
 
-.option input:checked + span {
+.option input:checked+span {
   background: linear-gradient(135deg, #3d5a40, #6b8f71);
   color: white;
 }
@@ -194,23 +207,129 @@ h3 { font-weight: normal; }
   width: 35px;
   opacity: 0.9;
   will-change: transform;
-  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
 }
 
 /* ANIMATIONS */
-.butterfly:nth-child(1) { top: 10%; left: 5%; animation: flyA 12s linear infinite; }
-.butterfly:nth-child(2) { top: 30%; left: 80%; animation: flyB 14s linear infinite; }
-.butterfly:nth-child(3) { top: 60%; left: 10%; animation: flyC 16s linear infinite; }
-.butterfly:nth-child(4) { top: 80%; left: 70%; animation: flyD 13s linear infinite; }
-.butterfly:nth-child(5) { top: 50%; left: 40%; animation: flyE 15s linear infinite; }
-.butterfly:nth-child(6) { top: 20%; left: 60%; animation: flyF 17s linear infinite; }
+.butterfly:nth-child(1) {
+  top: 10%;
+  left: 5%;
+  animation: flyA 12s linear infinite;
+}
 
-@keyframes flyA { 0%{transform:translate(0,0);}50%{transform:translate(150px,-80px);}100%{transform:translate(300px,50px);} }
-@keyframes flyB { 0%{transform:translate(0,0);}50%{transform:translate(-120px,60px);}100%{transform:translate(-250px,-40px);} }
-@keyframes flyC { 0%{transform:translate(0,0);}50%{transform:translate(100px,80px);}100%{transform:translate(200px,-60px);} }
-@keyframes flyD { 0%{transform:translate(0,0);}50%{transform:translate(-150px,-70px);}100%{transform:translate(-300px,40px);} }
-@keyframes flyE { 0%{transform:translate(0,0);}50%{transform:translate(120px,-40px);}100%{transform:translate(-100px,80px);} }
-@keyframes flyF { 0%{transform:translate(0,0);}50%{transform:translate(-80px,-100px);}100%{transform:translate(150px,60px);} }
+.butterfly:nth-child(2) {
+  top: 30%;
+  left: 80%;
+  animation: flyB 14s linear infinite;
+}
+
+.butterfly:nth-child(3) {
+  top: 60%;
+  left: 10%;
+  animation: flyC 16s linear infinite;
+}
+
+.butterfly:nth-child(4) {
+  top: 80%;
+  left: 70%;
+  animation: flyD 13s linear infinite;
+}
+
+.butterfly:nth-child(5) {
+  top: 50%;
+  left: 40%;
+  animation: flyE 15s linear infinite;
+}
+
+.butterfly:nth-child(6) {
+  top: 20%;
+  left: 60%;
+  animation: flyF 17s linear infinite;
+}
+
+@keyframes flyA {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(150px, -80px);
+  }
+
+  100% {
+    transform: translate(300px, 50px);
+  }
+}
+
+@keyframes flyB {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-120px, 60px);
+  }
+
+  100% {
+    transform: translate(-250px, -40px);
+  }
+}
+
+@keyframes flyC {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(100px, 80px);
+  }
+
+  100% {
+    transform: translate(200px, -60px);
+  }
+}
+
+@keyframes flyD {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-150px, -70px);
+  }
+
+  100% {
+    transform: translate(-300px, 40px);
+  }
+}
+
+@keyframes flyE {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(120px, -40px);
+  }
+
+  100% {
+    transform: translate(-100px, 80px);
+  }
+}
+
+@keyframes flyF {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-80px, -100px);
+  }
+
+  100% {
+    transform: translate(150px, 60px);
+  }
+}
 
 /* RSVP NAMES */
 .rsvp-names {
@@ -302,32 +421,8 @@ h3 { font-weight: normal; }
   height: 70px;
   background: #d4af37;
 }
-/* GOLDEN BORDER EFFECT */
-.card {
-  position: relative;
-}
 
-/* Outer thin gold line */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 2px solid rgba(212, 175, 55, 0.6); /* gold */
-  border-radius: 16px;
-  pointer-events: none;
-  z-index: 5;
-}
-
-/* Inner thin gold line */
-.card::after {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  border-radius: 14px;
-  pointer-events: none;
-  z-index: 5;
-}
+/* Golden border and florals moved to bottom to avoid conflicts */
 /* LOCATION SECTION */
 .location-section {
   margin-top: 60px;
@@ -339,7 +434,8 @@ h3 { font-weight: normal; }
 .location-title {
   display: flex;
   align-items: center;
-  justify-content: center; /* center whole thing */
+  justify-content: center;
+  /* center whole thing */
   gap: 8px;
   position: relative;
   margin-bottom: 10px;
@@ -357,12 +453,14 @@ h3 { font-weight: normal; }
 .location-icon {
   width: 35px;
   position: absolute;
-  left: 25%;   /* 🔥 adjust this for exact placement */
+  left: 25%;
+  /* 🔥 adjust this for exact placement */
   top: 50%;
   transform: translateY(-50%) rotate(-10deg);
 
-  filter: drop-shadow(0 4px 8px rgba(212,175,55,0.6));
+  filter: drop-shadow(0 4px 8px rgba(212, 175, 55, 0.6));
 }
+
 /* VENUE */
 .venue {
   font-size: 28px;
@@ -387,57 +485,39 @@ h3 { font-weight: normal; }
   font-weight: bold;
   letter-spacing: 1px;
   text-decoration: none;
-  box-shadow: 0 10px 25px rgba(212,175,55,0.4);
-}
-/* TOP FLORAL OVERLAY */
-.card {
-  position: relative;
-  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
 }
 
-/* TOP FLORAL (CLEAN + BLENDED) */
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 180px;
-
-  background: url('fg.jpeg') center/cover no-repeat;
-
-  /* 🔥 Smooth fade (NO BOX look) */
-  mask-image: linear-gradient(to bottom, black 70%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
-
-  opacity: 0.9;
-  z-index: 0;
-}
+/* Florals moved to bottom */
 
 /* 🔥 KEEP TEXT ABOVE */
 .card * {
   position: relative;
   z-index: 1;
 }
+
 /* 🔥 FIX BUTTERFLIES VISIBILITY */
 .butterfly-container {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 10; /* ✅ ABOVE everything */
+  z-index: 10;
+  /* ✅ ABOVE everything */
 }
 
 .butterfly {
   position: absolute;
-  z-index: 10; /* ✅ ensure visible */
+  z-index: 10;
+  /* ✅ ensure visible */
 }
 
 /* 🔥 KEEP ONLY TEXT ABOVE FLORAL, NOT BUTTERFLIES */
-.card > *:not(.butterfly-container) {
+.card>*:not(.butterfly-container) {
   position: relative;
   z-index: 2;
 }
+
 /* LOCATION TITLE FIX */
 .location-title {
   position: relative;
@@ -457,18 +537,22 @@ h3 { font-weight: normal; }
 /* ICON BIG + LEFT + BEHIND */
 .location-icon {
   position: absolute;
-  left: 20%;          /* 🔥 move left */
+  left: 20%;
+  /* 🔥 move left */
   top: 50%;
   transform: translateY(-50%) rotate(-12deg);
 
-  width: 55px;        /* 🔥 bigger */
+  width: 55px;
+  /* 🔥 bigger */
   opacity: 0.9;
 
-  z-index: 1;         /* 🔥 behind text */
+  z-index: 1;
+  /* 🔥 behind text */
   pointer-events: none;
 
-  filter: drop-shadow(0 6px 12px rgba(212,175,55,0.5));
+  filter: drop-shadow(0 6px 12px rgba(212, 175, 55, 0.5));
 }
+
 .onwards {
   display: block;
   font-size: 12px;
@@ -476,16 +560,32 @@ h3 { font-weight: normal; }
   color: #777;
   margin-top: 5px;
 }
+
 .countdown {
   text-align: center;
-  margin: 25px 0;
+  margin: 40px auto;
+  padding: 25px 20px;
+  background: rgba(255, 255, 255, 0.75);
+  /* Brighter glass */
+  backdrop-filter: blur(20px) saturate(1.8);
+  /* Stronger glass effect */
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1), inset 0 0 20px rgba(212, 175, 55, 0.1);
+  max-width: 360px;
+  border: 2px solid rgba(212, 175, 55, 0.4);
+  /* Gold border for timer */
+  position: relative;
+  z-index: 10;
 }
 
 .time-row {
-  font-size: 32px;
-  letter-spacing: 4px;
-  font-weight: 600;
-  color: #333;
+  font-size: 36px;
+  /* Bigger */
+  letter-spacing: 5px;
+  font-weight: 700;
+  color: #5c430d;
+  /* Deep golden brown for perfect contrast */
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .label-row {
@@ -496,4 +596,34 @@ h3 { font-weight: normal; }
   letter-spacing: 3px;
   color: #777;
   margin-top: 5px;
+}
+
+/* 🌸 SIDE FLOWERS */
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 120px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+  /* 🔥 light subtle look */
+}
+
+/* LEFT SIDE */
+.card::before {
+  left: 0;
+  background: url('left-flower.jpeg') no-repeat center left;
+  background-size: contain;
+}
+
+/* RIGHT SIDE */
+.card::after {
+  right: 0;
+  background: url('right-flower.jpeg') no-repeat center right;
+  background-size: contain;
+  transform: scaleX(-1);
+  /* mirror for symmetry */
 }
