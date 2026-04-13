@@ -631,3 +631,51 @@ h3 {
   background: linear-gradient(to right, transparent, #d4af37, transparent);
   margin: 16px auto 0;
 }
+
+/* 🔥 PERFECT BORDER ALIGNMENT FIX */
+/* 🔥 OUTER GOLD BORDER - PERFECT FIT */
+.card::before {
+  content: "";
+  position: absolute;
+
+  top: 10px;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+
+  border-radius: 18px;
+  /* match card */
+  border: 3px solid #d4af37;
+
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* 🔥 INNER GOLD BORDER */
+.card::after {
+  content: "";
+  position: absolute;
+
+  top: 20px;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+
+  border-radius: 16px;
+  border: 1.5px solid rgba(212, 175, 55, 0.8);
+
+  pointer-events: none;
+  z-index: 5;
+}
+
+.card {
+  padding: 60px 25px !important;
+}
+
+.card .floral-top {
+  top: 0 !important;
+}
+
+.card .floral-bottom {
+  bottom: 0 !important;
+}
